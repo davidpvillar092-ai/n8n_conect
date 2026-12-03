@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>n8n_conect · Automatización de vídeos educativos verticales</title>
+  <meta name="description" content="n8n_conect automatiza la creación de vídeos educativos verticales con IA, los guarda en Google Drive, registra su estado en Google Sheets y los envía como borradores a TikTok para revisión manual del creador.">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-soft: #12151d;
+      --card: #161a24;
+      --border: #262c3a;
+      --text: #e8ebf2;
+      --muted: #9aa3b5;
+      --accent: #25f4ee;
+      --accent-2: #fe2c55;
+      --accent-3: #ff6d5a;
+      --radius: 16px;
+      --maxw: 1080px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .9em;
+      background: #1e2330;
+      border: 1px solid var(--border);
+      padding: .1em .45em;
+      border-radius: 6px;
+      word-break: break-all;
+    }
+    .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 13, 18, .85);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.1rem; color: var(--text); }
+    .logo:hover { text-decoration: none; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+      display: grid; place-items: center; color: #0b0d12; font-weight: 800; font-size: .95rem;
+    }
+    .nav ul { list-style: none; display: flex; gap: 22px; }
+    .nav ul a { color: var(--muted); font-size: .95rem; }
+    .nav ul a:hover { color: var(--text); text-decoration: none; }
+
+    /* Hero */
+    .hero { padding: 88px 0 64px; text-align: center; }
+    .badge {
+      display: inline-block; padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-soft);
+      color: var(--muted); font-size: .85rem; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5.5vw, 3.6rem);
+      line-height: 1.12; letter-spacing: -.02em; margin-bottom: 20px;
+    }
+    .grad {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    .hero p.lead { max-width: 720px; margin: 0 auto 32px; color: var(--muted); font-size: 1.12rem; }
+    .meta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+    .meta div {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 10px 16px; font-size: .9rem; color: var(--muted);
+    }
+    .meta strong { color: var(--text); font-weight: 600; margin-right: 6px; }
+
+    /* Sections */
+    section { padding: 64px 0; border-top: 1px solid var(--border); }
+    .eyebrow { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+    h2 { font-size: clamp(1.6rem, 3.5vw, 2.2rem); letter-spacing: -.01em; margin-bottom: 14px; line-height: 1.2; }
+    .section-intro { color: var(--muted); max-width: 760px; margin-bottom: 36px; }
+
+    .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: .97rem; }
+    .icon {
+      width: 42px; height: 42px; border-radius: 11px; margin-bottom: 16px;
+      display: grid; place-items: center; font-size: 1.25rem;
+      background: #1d2230; border: 1px solid var(--border);
+    }
+
+    /* Steps */
+    .steps { list-style: none; counter-reset: step; display: grid; gap: 14px; }
+    .steps li {
+      counter-increment: step; position: relative;
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px 24px 22px 78px;
+    }
+    .steps li::before {
+      content: counter(step);
+      position: absolute; left: 22px; top: 22px;
+      width: 38px; height: 38px; border-radius: 50%;
+      display: grid; place-items: center; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #0b0d12;
+    }
+    .steps h3 { font-size: 1.05rem; margin-bottom: 4px; }
+    .steps p { color: var(--muted); font-size: .97rem; }
+    .steps li.highlight { border-color: rgba(37, 244, 238, .45); background: linear-gradient(180deg, rgba(37,244,238,.06), var(--card)); }
+
+    .note {
+      margin-top: 28px; padding: 20px 24px; border-radius: var(--radius);
+      border: 1px solid rgba(254, 44, 85, .4); background: rgba(254, 44, 85, .07);
+    }
+    .note strong { color: var(--text); }
+    .note p { color: var(--muted); }
+
+    /* Scopes table */
+    .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius); }
+    table { width: 100%; border-collapse: collapse; min-width: 560px; }
+    th, td { text-align: left; padding: 18px 20px; vertical-align: top; }
+    thead th { background: var(--bg-soft); color: var(--muted); font-size: .82rem; text-transform: uppercase; letter-spacing: .08em; }
+    tbody tr { border-top: 1px solid var(--border); }
+    tbody td { color: var(--muted); font-size: .97rem; }
+    tbody td:first-child { color: var(--text); white-space: nowrap; }
+
+    .two-col { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 24px; }
+    .list { list-style: none; display: grid; gap: 10px; }
+    .list li { color: var(--muted); padding-left: 26px; position: relative; font-size: .97rem; }
+    .list li::before { content: "✓"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
+    .list.no li::before { content: "✕"; color: var(--accent-2); }
+
+    /* Footer */
+    footer { border-top: 1px solid var(--border); padding: 40px 0 48px; color: var(--muted); font-size: .92rem; }
+    .foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 18px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .foot-links a { color: var(--text); }
+    .disclaimer { margin-top: 22px; font-size: .82rem; color: #6f788b; max-width: 820px; }
+
+    @media (max-width: 720px) {
+      body { font-size: 16px; }
+      .nav ul { display: none; }
+      .hero { padding: 60px 0 44px; }
+      section { padding: 48px 0; }
+      .steps li { padding: 70px 20px 20px 20px; }
+      .steps li::before { left: 20px; top: 20px; }
+      .foot { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="logo" aria-label="n8n_conect, inicio">
+        <span class="logo-mark" aria-hidden="true">n8</span>
+        n8n_conect
+      </a>
+      <nav aria-label="Secciones">
+        <ul>
+          <li><a href="#que-hace">Qué hace</a></li>
+          <li><a href="#flujo">Flujo de borradores</a></li>
+          <li><a href="#permisos">Permisos</a></li>
+          <li><a href="#datos">Datos</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <div class="wrap hero">
+      <span class="badge">Herramienta de automatización para creadores</span>
+      <h1>Vídeos educativos verticales,<br><span class="grad">listos para revisar en TikTok</span></h1>
+      <p class="lead">
+        n8n_conect automatiza la generación de vídeos educativos en formato vertical 9:16 (1080×1920) con inteligencia artificial
+        y renderizado de vídeo, los organiza en Google Drive y Google Sheets, y los envía como <strong>borradores</strong>
+        a la cuenta de TikTok del creador. La publicación final siempre la decide y la hace el creador, de forma manual.
+      </p>
+      <div class="meta">
+        <div><strong>App:</strong>n8n_conect</div>
+        <div><strong>Client ID:</strong><code>awxjbbvje15xsimf</code></div>
+        <div><strong>Instancia n8n:</strong><a href="https://lo2435.app.n8n.cloud" rel="noopener">lo2435.app.n8n.cloud</a></div>
+      </div>
+    </div>
+
+    <!-- Qué hace -->
+    <section id="que-hace">
+      <div class="wrap">
+        <p class="eyebrow">Qué hace la herramienta</p>
+        <h2>Un flujo de producción de contenido educativo, de principio a fin</h2>
+        <p class="section-intro">
+          n8n_conect es un conjunto de flujos de trabajo construidos en n8n que conectan servicios de IA, renderizado de vídeo y
+          herramientas de Google con TikTok. Su objetivo es ahorrar al creador las tareas repetitivas de producción, sin quitarle
+          el control sobre lo que se publica.
+        </p>
+        <div class="grid">
+          <article class="card">
+            <div class="icon" aria-hidden="true">✨</div>
+            <h3>Generación con IA</h3>
+            <p>Crea el guion y los recursos de cada vídeo educativo a partir de un tema o una pauta definida por el creador.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">🎬</div>
+            <h3>Renderizado vertical</h3>
+            <p>Monta y renderiza el vídeo final en formato vertical 9:16, a 1080×1920 píxeles, preparado para móvil.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📁</div>
+            <h3>Almacenamiento en Google Drive</h3>
+            <p>Guarda cada vídeo renderizado en una carpeta de Google Drive del propio creador, para conservarlo y reutilizarlo.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📊</div>
+            <h3>Seguimiento en Google Sheets</h3>
+            <p>Registra en una hoja de cálculo el estado de cada vídeo: generado, renderizado, guardado y enviado como borrador.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">📲</div>
+            <h3>Envío a TikTok como borrador</h3>
+            <p>Sube el vídeo a la cuenta de TikTok del creador mediante Login Kit y Content Posting API, sin publicarlo.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">👤</div>
+            <h3>Revisión humana</h3>
+            <p>El creador revisa, edita si quiere y publica manualmente desde la app de TikTok. Nada se publica de forma automática.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Flujo de borradores -->
+    <section id="flujo">
+      <div class="wrap">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>El flujo de borradores, paso a paso</h2>
+        <p class="section-intro">
+          Todo el proceso se ejecuta en la instancia de n8n asociada (<code>lo2435.app.n8n.cloud</code>). La integración con TikTok
+          se limita a identificar la cuenta del creador y a subir vídeos como borradores.
+        </p>
+        <ol class="steps">
+          <li>
+            <h3>El creador conecta su cuenta de TikTok</h3>
+            <p>Mediante TikTok Login Kit, el creador inicia sesión en TikTok y autoriza de forma explícita los permisos
+              <code>user.info.basic</code> y <code>video.upload</code>. Puede retirar esta autorización en cualquier momento desde los ajustes de TikTok.</p>
+          </li>
+          <li>
+            <h3>Se genera el contenido</h3>
+            <p>El flujo de n8n utiliza servicios de IA para preparar el guion y los recursos del vídeo educativo a partir del tema indicado.</p>
+          </li>
+          <li>
+            <h3>Se renderiza el vídeo vertical</h3>
+            <p>Un servicio de renderizado produce el archivo final en formato 9:16 (1080×1920).</p>
+          </li>
+          <li>
+            <h3>Se guarda en Google Drive y se registra en Google Sheets</h3>
+            <p>El vídeo se almacena en Google Drive y se añade o actualiza su fila en Google Sheets con el estado correspondiente.</p>
+          </li>
+          <li class="highlight">
+            <h3>Se envía a TikTok como borrador</h3>
+            <p>Con la Content Posting API (modalidad de subida como borrador), el vídeo llega a la bandeja de entrada de TikTok del creador,
+              que recibe una notificación para continuar con la edición. El estado en Google Sheets se actualiza a «enviado como borrador».</p>
+          </li>
+          <li>
+            <h3>El creador revisa y publica manualmente</h3>
+            <p>Desde la app de TikTok, el creador abre el borrador, añade o modifica descripción, sonido, ajustes de privacidad y demás opciones,
+              y decide si lo publica o lo descarta.</p>
+          </li>
+        </ol>
+        <div class="note">
+          <p><strong>Importante:</strong> n8n_conect no publica contenido directamente en TikTok. No solicita el permiso de publicación directa
+            (<code>video.publish</code>) y no puede cambiar la visibilidad de los vídeos. Cada publicación requiere la acción manual del creador.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Permisos -->
+    <section id="permisos">
+      <div class="wrap">
+        <p class="eyebrow">Permisos de TikTok</p>
+        <h2>Permisos que utiliza la aplicación</h2>
+        <p class="section-intro">
+          La aplicación solicita únicamente los dos permisos necesarios para su funcionamiento. Ambos se piden a través de TikTok Login Kit
+          y requieren el consentimiento expreso del creador.
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Permiso</th>
+                <th scope="col">Para qué se usa</th>
+                <th scope="col">Datos implicados</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><code>user.info.basic</code></td>
+                <td>Identificar la cuenta de TikTok conectada y mostrar al creador con qué cuenta está trabajando el flujo.</td>
+                <td>Identificador de usuario de la app (open_id), nombre visible y foto de perfil.</td>
+              </tr>
+              <tr>
+                <td><code>video.upload</code></td>
+                <td>Subir los vídeos generados como borradores a la bandeja de entrada de TikTok del creador, para que los revise y publique él mismo.</td>
+                <td>Archivo de vídeo generado por el flujo. No se lee ni modifica contenido ya existente en la cuenta.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Datos -->
+    <section id="datos">
+      <div class="wrap">
+        <p class="eyebrow">Uso de datos</p>
+        <h2>Qué hace y qué no hace la aplicación con tu cuenta</h2>
+        <p class="section-intro">
+          El tratamiento de datos se limita a lo imprescindible para generar los vídeos y enviarlos como borradores. Los detalles completos
+          están en la <a href="privacidad.html">Política de Privacidad</a>.
+        </p>
+        <div class="two-col">
+          <div class="card">
+            <h3>Sí hace</h3>
+            <ul class="list">
+              <li>Guardar de forma segura los tokens de acceso de TikTok necesarios para subir borradores.</li>
+              <li>Usar la información básica del perfil solo para identificar la cuenta conectada.</li>
+              <li>Subir a TikTok únicamente los vídeos generados por el propio flujo.</li>
+              <li>Registrar en Google Sheets el estado de cada vídeo dentro del proceso.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>No hace</h3>
+            <ul class="list no">
+              <li>Publicar vídeos de forma automática o cambiar su visibilidad.</li>
+              <li>Leer, editar ni borrar vídeos ya publicados en la cuenta.</li>
+              <li>Acceder a mensajes, seguidores, comentarios ni estadísticas.</li>
+              <li>Vender ni compartir datos de la cuenta con terceros con fines publicitarios.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div class="foot">
+        <div>© <span id="year">2026</span> n8n_conect</div>
+        <nav class="foot-links" aria-label="Información legal">
+          <a href="terminos.html">Términos de Servicio</a>
+          <a href="privacidad.html">Política de Privacidad</a>
+        </nav>
+      </div>
+      <p class="disclaimer">
+        n8n_conect es una herramienta independiente y no está afiliada, patrocinada ni respaldada por TikTok, ByteDance, Google ni n8n.
+        TikTok, Google Drive, Google Sheets y n8n son marcas de sus respectivos titulares.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>

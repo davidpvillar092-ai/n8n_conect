@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Términos de Servicio · n8n_conect</title>
+  <meta name="description" content="Términos de Servicio de n8n_conect, herramienta que envía vídeos educativos generados automáticamente a los borradores de TikTok para revisión manual del creador.">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-soft: #12151d;
+      --card: #161a24;
+      --border: #262c3a;
+      --text: #e8ebf2;
+      --muted: #a3acbd;
+      --accent: #25f4ee;
+      --accent-2: #fe2c55;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 17px;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: .88em; background: #1e2330; border: 1px solid var(--border);
+      padding: .1em .4em; border-radius: 6px; word-break: break-all;
+    }
+    .ph {
+      background: rgba(254, 44, 85, .12); color: #ff8fa5;
+      border: 1px dashed rgba(254, 44, 85, .5);
+      padding: 0 .35em; border-radius: 5px; font-weight: 600; white-space: nowrap;
+    }
+
+    header {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(11, 13, 18, .88);
+      backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+    .bar { max-width: 1080px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--text); }
+    .logo:hover { text-decoration: none; }
+    .logo-mark {
+      width: 32px; height: 32px; border-radius: 9px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      display: grid; place-items: center; color: #0b0d12; font-weight: 800; font-size: .95rem;
+    }
+    .back { color: var(--muted); font-size: .95rem; }
+
+    .layout { max-width: 1080px; margin: 0 auto; padding: 48px 24px 72px; display: grid; grid-template-columns: 240px 1fr; gap: 48px; }
+
+    aside nav { position: sticky; top: 96px; }
+    aside p { font-size: .78rem; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 12px; font-weight: 700; }
+    aside ol { list-style: none; display: grid; gap: 6px; border-left: 1px solid var(--border); }
+    aside a { display: block; color: var(--muted); font-size: .9rem; padding: 3px 0 3px 14px; line-height: 1.4; }
+    aside a:hover { color: var(--text); text-decoration: none; }
+
+    article { max-width: 740px; }
+    .eyebrow { color: var(--accent); font-size: .8rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; margin-bottom: 10px; }
+    h1 { font-size: clamp(2rem, 5vw, 2.8rem); line-height: 1.15; letter-spacing: -.02em; margin-bottom: 14px; }
+    .updated { color: var(--muted); font-size: .95rem; margin-bottom: 28px; }
+
+    .summary {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 22px 24px; margin-bottom: 40px;
+    }
+    .summary h2 { font-size: 1rem; margin: 0 0 10px; padding: 0; border: 0; }
+    .summary ul { padding-left: 20px; color: var(--muted); }
+    .summary li { margin-bottom: 4px; }
+
+    section { padding-top: 12px; margin-bottom: 36px; scroll-margin-top: 84px; }
+    h2 { font-size: 1.35rem; line-height: 1.3; margin-bottom: 14px; padding-top: 24px; border-top: 1px solid var(--border); }
+    h3 { font-size: 1.05rem; margin: 20px 0 8px; }
+    p { color: var(--muted); margin-bottom: 14px; }
+    p strong, li strong { color: var(--text); }
+    ul.body, ol.body { color: var(--muted); padding-left: 22px; margin-bottom: 14px; }
+    ul.body li, ol.body li { margin-bottom: 8px; }
+
+    .callout {
+      border: 1px solid rgba(37, 244, 238, .35); background: rgba(37, 244, 238, .06);
+      border-radius: var(--radius); padding: 18px 22px; margin: 18px 0;
+    }
+    .callout p:last-child { margin-bottom: 0; }
+    .caps { text-transform: none; }
+
+    footer { border-top: 1px solid var(--border); padding: 32px 24px 44px; color: var(--muted); font-size: .92rem; }
+    .foot { max-width: 1080px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 22px; }
+    .foot-links a { color: var(--text); }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; gap: 24px; padding-top: 32px; }
+      aside nav { position: static; }
+      aside { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+    }
+    @media print {
+      header, aside, footer { display: none; }
+      body { background: #fff; color: #000; }
+      p, li, .updated { color: #222; }
+      .layout { display: block; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="bar">
+      <a href="index.html" class="logo" aria-label="n8n_conect, inicio">
+        <span class="logo-mark" aria-hidden="true">n8</span>
+        n8n_conect
+      </a>
+      <a href="index.html" class="back">← Volver al inicio</a>
+    </div>
+  </header>
+
+  <div class="layout">
+    <aside>
+      <nav aria-label="Índice">
+        <p>Índice</p>
+        <ol>
+          <li><a href="#s1">1. Quién presta el servicio</a></li>
+          <li><a href="#s2">2. Aceptación de los términos</a></li>
+          <li><a href="#s3">3. Descripción del servicio</a></li>
+          <li><a href="#s4">4. Conexión con TikTok</a></li>
+          <li><a href="#s5">5. Borradores y revisión manual</a></li>
+          <li><a href="#s6">6. Uso permitido</a></li>
+          <li><a href="#s7">7. Contenido y derechos de autor</a></li>
+          <li><a href="#s8">8. Servicios de terceros</a></li>
+          <li><a href="#s9">9. Disponibilidad del servicio</a></li>
+          <li><a href="#s10">10. Limitación de responsabilidad</a></li>
+          <li><a href="#s11">11. Suspensión y baja</a></li>
+          <li><a href="#s12">12. Modificaciones</a></li>
+          <li><a href="#s13">13. Ley aplicable</a></li>
+          <li><a href="#s14">14. Contacto</a></li>
+        </ol>
+      </nav>
+    </aside>
+
+    <article>
+      <p class="eyebrow">Información legal</p>
+      <h1>Términos de Servicio</h1>
+      <p class="updated">Última actualización: 3 de diciembre de 2026</p>
+
+      <div class="summary">
+        <h2>Resumen en pocas líneas</h2>
+        <ul>
+          <li>n8n_conect genera vídeos educativos verticales y los envía como <strong>borradores</strong> a tu cuenta de TikTok.</li>
+          <li>Nunca publica por ti: tú revisas y publicas manualmente desde TikTok.</li>
+          <li>Eres responsable de lo que publiques, incluida la revisión de subtítulos, audio, derechos y la divulgación de contenido generado con IA.</li>
+          <li>Puedes desconectar tu cuenta de TikTok en cualquier momento.</li>
+        </ul>
+        <p style="margin:12px 0 0;font-size:.9rem">Este resumen es orientativo. El texto completo que figura a continuación es el que tiene validez.</p>
+      </div>
+
+      <section id="s1">
+        <h2>1. Quién presta el servicio</h2>
+        <p>
+          La aplicación «n8n_conect» (en adelante, «la Aplicación» o «el Servicio») está gestionada por
+          David Peña Villar (en adelante, «nosotros» o «el Responsable»).
+          Para cualquier consulta relacionada con estos Términos puedes escribir a <a href="mailto:contacto.n8nconect@gmail.com">contacto.n8nconect@gmail.com</a>.
+        </p>
+      </section>
+
+      <section id="s2">
+        <h2>2. Aceptación de los términos</h2>
+        <p>
+          Al acceder a la Aplicación, conectar tu cuenta de TikTok o utilizar cualquiera de sus funciones, confirmas que has leído,
+          entendido y aceptado estos Términos de Servicio y nuestra <a href="privacidad.html">Política de Privacidad</a>.
+          Si no estás de acuerdo con ellos, no debes utilizar el Servicio.
+        </p>
+        <p>
+          Para usar la Aplicación debes tener la edad mínima exigida por TikTok para tener una cuenta y por la legislación aplicable en tu país,
+          y contar con capacidad legal para aceptar estos Términos. Si usas el Servicio en nombre de una organización, declaras que tienes
+          autorización para aceptarlos en su nombre.
+        </p>
+      </section>
+
+      <section id="s3">
+        <h2>3. Descripción del servicio</h2>
+        <p>n8n_conect es una herramienta de automatización que, mediante flujos de trabajo ejecutados en la instancia de n8n
+          <a href="https://lo2435.app.n8n.cloud" rel="noopener"><code>https://lo2435.app.n8n.cloud</code></a>:</p>
+        <ul class="body">
+          <li>genera vídeos educativos en formato vertical 9:16 (1080×1920) con servicios de inteligencia artificial y renderizado de vídeo;</li>
+          <li>guarda los vídeos generados en Google Drive;</li>
+          <li>registra el estado de cada vídeo en Google Sheets;</li>
+          <li>envía los vídeos como borradores a la cuenta de TikTok conectada, para que el usuario los revise y publique manualmente.</li>
+        </ul>
+        <p>
+          La Aplicación es una herramienta independiente y <strong>no está afiliada, patrocinada ni respaldada</strong> por TikTok, ByteDance,
+          Google ni n8n.
+        </p>
+      </section>
+
+      <section id="s4">
+        <h2>4. Conexión con TikTok</h2>
+        <p>La conexión con tu cuenta de TikTok se realiza a través de <strong>TikTok Login Kit</strong>. Durante la autorización, TikTok te mostrará
+          los permisos que solicita la Aplicación, que son únicamente:</p>
+        <ul class="body">
+          <li><code>user.info.basic</code>: para identificar la cuenta conectada (identificador de usuario de la aplicación, nombre visible y foto de perfil).</li>
+          <li><code>video.upload</code>: para subir vídeos a la sección de borradores o bandeja de entrada de tu cuenta mediante la <strong>Content Posting API</strong>.</li>
+        </ul>
+        <p>
+          La Aplicación no solicita permisos de publicación directa ni de acceso a mensajes, seguidores, comentarios o estadísticas.
+          Puedes revocar la autorización en cualquier momento desde la configuración de seguridad o de aplicaciones conectadas de tu cuenta de TikTok,
+          o solicitándolo a <a href="mailto:contacto.n8nconect@gmail.com">contacto.n8nconect@gmail.com</a>. Tras la revocación, la Aplicación dejará de poder enviar borradores a tu cuenta.
+        </p>
+        <p>
+          El uso de TikTok sigue sujeto a las condiciones de servicio, normas de la comunidad y políticas propias de TikTok, que debes respetar
+          en todo momento.
+        </p>
+      </section>
+
+      <section id="s5">
+        <h2>5. Borradores y revisión manual</h2>
+        <div class="callout">
+          <p><strong>La Aplicación no publica contenido en tu nombre.</strong> Todos los vídeos se envían como borradores y solo se publican
+            si tú lo decides y lo haces manualmente desde TikTok.</p>
+        </div>
+        <p>Antes de publicar cualquier borrador, te comprometes a revisarlo y, en particular, a comprobar:</p>
+        <ul class="body">
+          <li><strong>Subtítulos y textos:</strong> que sean correctos, no contengan errores factuales relevantes y sean adecuados para tu audiencia;</li>
+          <li><strong>Audio:</strong> que la locución, la música y los efectos sean apropiados y que tengas derecho a usarlos;</li>
+          <li><strong>Contenido educativo:</strong> que la información sea veraz y no induzca a error, especialmente en temas sensibles;</li>
+          <li><strong>Divulgación de IA:</strong> que el vídeo esté correctamente etiquetado como contenido generado o asistido por inteligencia artificial
+            cuando así lo exijan las normas de TikTok o la legislación aplicable, usando las herramientas de etiquetado que ofrezca TikTok;</li>
+          <li><strong>Ajustes de publicación:</strong> descripción, etiquetas, visibilidad, permisos de interacción y cualquier otra opción que TikTok ponga a tu disposición.</li>
+        </ul>
+        <p>
+          El contenido generado por inteligencia artificial puede contener errores, imprecisiones o resultados inesperados. La revisión humana
+          es una parte esencial del Servicio y no debe omitirse.
+        </p>
+      </section>
+
+      <section id="s6">
+        <h2>6. Uso permitido</h2>
+        <p>Puedes utilizar la Aplicación para producir y preparar contenido educativo propio con destino a tu cuenta de TikTok. Al usarla, te comprometes a <strong>no</strong>:</p>
+        <ul class="body">
+          <li>generar o enviar contenido ilegal, engañoso, difamatorio, discriminatorio, violento, de odio, sexual explícito o que vulnere las normas de la comunidad de TikTok;</li>
+          <li>suplantar a otras personas o crear contenido que pueda confundirse con el de terceros sin su autorización;</li>
+          <li>difundir desinformación o presentar contenido generado con IA como real cuando pueda inducir a error;</li>
+          <li>infringir derechos de propiedad intelectual, de imagen, de privacidad u otros derechos de terceros;</li>
+          <li>conectar cuentas de TikTok que no te pertenezcan o sobre las que no tengas autorización;</li>
+          <li>utilizar la Aplicación para enviar spam, publicaciones masivas no deseadas o manipular métricas de la plataforma;</li>
+          <li>intentar eludir límites técnicos, acceder sin autorización a los sistemas, realizar ingeniería inversa o interferir en el funcionamiento del Servicio o de las APIs de terceros.</li>
+        </ul>
+      </section>
+
+      <section id="s7">
+        <h2>7. Responsabilidad sobre el contenido y derechos de autor</h2>
+        <h3>7.1. Responsabilidad del usuario</h3>
+        <p>
+          Eres el único responsable del contenido que decidas publicar en TikTok a partir de los borradores enviados por la Aplicación,
+          así como de los temas, indicaciones y materiales que aportes para generarlo. La decisión final de publicar corresponde siempre a ti.
+        </p>
+        <h3>7.2. Derechos de autor y materiales de terceros</h3>
+        <p>
+          Debes asegurarte de que dispones de los derechos o licencias necesarios sobre todos los elementos del vídeo (textos, imágenes,
+          música, voces, marcas, logotipos u otros materiales), incluidos los aportados por ti y los obtenidos a través de servicios de terceros.
+          Algunos servicios de IA o de recursos multimedia imponen sus propias condiciones de uso y licencia, que debes respetar.
+        </p>
+        <h3>7.3. Titularidad</h3>
+        <p>
+          En la medida en que lo permita la legislación aplicable y las condiciones de los servicios de terceros utilizados, no reclamamos la
+          titularidad de los vídeos generados para ti. Nos concedes únicamente los permisos necesarios para procesar, almacenar temporalmente
+          y transmitir dichos vídeos con el fin de prestarte el Servicio.
+        </p>
+        <h3>7.4. Reclamaciones</h3>
+        <p>
+          Si consideras que algún contenido gestionado a través de la Aplicación vulnera tus derechos, puedes comunicárnoslo en
+          <a href="mailto:contacto.n8nconect@gmail.com">contacto.n8nconect@gmail.com</a>. Ten en cuenta que el contenido publicado en TikTok se rige por los procedimientos
+          de reclamación de la propia plataforma.
+        </p>
+      </section>
+
+      <section id="s8">
+        <h2>8. Servicios de terceros</h2>
+        <p>
+          El Servicio depende de plataformas y servicios externos, entre ellos TikTok (Login Kit y Content Posting API), n8n, Google Drive,
+          Google Sheets y proveedores de inteligencia artificial y renderizado de vídeo. Su uso está sujeto a las condiciones y políticas de
+          cada proveedor. No controlamos dichos servicios y no somos responsables de sus cambios, interrupciones, limitaciones o decisiones,
+          incluidas las de moderación de contenido.
+        </p>
+        <p>
+          El tratamiento de los datos personales relacionados con el Servicio se describe en la <a href="privacidad.html">Política de Privacidad</a>.
+        </p>
+      </section>
+
+      <section id="s9">
+        <h2>9. Disponibilidad del servicio</h2>
+        <p>
+          Procuramos que la Aplicación funcione de forma correcta y continuada, pero no garantizamos que esté disponible en todo momento,
+          sin errores ni interrupciones. El Servicio puede verse afectado, entre otras causas, por:
+        </p>
+        <ul class="body">
+          <li>tareas de mantenimiento, actualizaciones o correcciones;</li>
+          <li>caídas, cambios o límites de uso de las APIs de TikTok, Google, n8n u otros proveedores;</li>
+          <li>la caducidad o revocación de los permisos de acceso a tu cuenta;</li>
+          <li>fallos en la generación o el renderizado de vídeos.</li>
+        </ul>
+        <p>
+          Podemos modificar, limitar o interrumpir temporal o definitivamente el Servicio, total o parcialmente. Cuando sea razonablemente posible,
+          lo avisaremos con antelación. Te recomendamos conservar copias de los vídeos que te interesen en tu propio Google Drive.
+        </p>
+      </section>
+
+      <section id="s10">
+        <h2>10. Limitación de responsabilidad</h2>
+        <p>
+          El Servicio se ofrece «tal cual» y «según disponibilidad». En la máxima medida permitida por la legislación aplicable:
+        </p>
+        <ul class="body">
+          <li>no garantizamos la exactitud, idoneidad o calidad del contenido generado por inteligencia artificial;</li>
+          <li>no somos responsables del contenido que decidas publicar ni de las consecuencias de su publicación, incluidas las medidas que TikTok
+            pueda adoptar sobre tu cuenta o tus vídeos;</li>
+          <li>no somos responsables de daños indirectos, pérdida de beneficios, de audiencia, de datos o de oportunidades derivados del uso o la
+            imposibilidad de uso del Servicio;</li>
+          <li>no somos responsables de los fallos, cambios o decisiones de los servicios de terceros mencionados en estos Términos.</li>
+        </ul>
+        <p>
+          Nada de lo dispuesto en estos Términos excluye ni limita la responsabilidad que no pueda excluirse o limitarse conforme a la ley aplicable,
+          ni los derechos que te correspondan como consumidor, en su caso.
+        </p>
+      </section>
+
+      <section id="s11">
+        <h2>11. Suspensión y baja</h2>
+        <p>
+          Puedes dejar de usar el Servicio en cualquier momento revocando el acceso de la Aplicación desde TikTok y, si lo deseas, solicitando la
+          eliminación de tus datos en <a href="mailto:contacto.n8nconect@gmail.com">contacto.n8nconect@gmail.com</a>.
+        </p>
+        <p>
+          Podemos suspender o cancelar tu acceso si incumples estos Términos, las normas de TikTok o la legislación aplicable, o si tu uso pone en
+          riesgo el Servicio, a otros usuarios o a terceros.
+        </p>
+      </section>
+
+      <section id="s12">
+        <h2>12. Modificaciones de los términos</h2>
+        <p>
+          Podemos actualizar estos Términos para reflejar cambios en el Servicio, en las condiciones de los proveedores externos o en la normativa.
+          La versión vigente estará siempre publicada en esta página, con su fecha de última actualización. Si los cambios son relevantes,
+          procuraremos comunicártelos por un medio razonable. Si sigues usando el Servicio después de su entrada en vigor, se entenderá que aceptas
+          los Términos modificados; si no estás de acuerdo, debes dejar de utilizarlo.
+        </p>
+      </section>
+
+      <section id="s13">
+        <h2>13. Ley aplicable y jurisdicción</h2>
+        <p>
+          Estos Términos se rigen por la legislación española. Cualquier controversia se someterá a los
+          juzgados y tribunales que correspondan conforme a dicha legislación, sin perjuicio de los derechos que la normativa de protección de
+          consumidores pueda reconocerte.
+        </p>
+        <p>
+          Si alguna disposición de estos Términos resultara inválida o inaplicable, las restantes seguirán siendo válidas.
+        </p>
+      </section>
+
+      <section id="s14">
+        <h2>14. Contacto</h2>
+        <p>
+          Para cualquier duda sobre estos Términos de Servicio puedes contactar con David Peña Villar
+          en <a href="mailto:contacto.n8nconect@gmail.com">contacto.n8nconect@gmail.com</a>.
+        </p>
+      </section>
+    </article>
+  </div>
+
+  <footer>
+    <div class="foot">
+      <div>© <span id="year">2026</span> n8n_conect</div>
+      <nav class="foot-links" aria-label="Información legal">
+        <a href="index.html">Inicio</a>
+        <a href="terminos.html" aria-current="page">Términos de Servicio</a>
+        <a href="privacidad.html">Política de Privacidad</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
